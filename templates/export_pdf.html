@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Koudemiddel Overzicht en Jaarbalans</h1>
+
+    <h2>Koudemiddelbalans</h2>
+    <p>Dit is een basisberekening van de koudemiddelbalans voor het huidige jaar.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Koudemiddel</th>
+                <th>Vrr. 1 Jan (kg)</th>
+                <th>Totaal Inkoop (kg)</th>
+                <th>Totaal Teruggewonnen (kg)</th>
+                <th>Totaal Bijgevuld (kg)</th>
+                <th>Totaal Afgevoerd Vern. (kg)</th> 
+                <th>Berekende Vrr. 31 Dec (kg)</th>
+                <th>Gewogen Vrr. 31 Dec (kg)</th>
+                <th>Verschil (kg)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for km, data in balans_compleet.items() %}
+            <tr>
+                <td><strong>{{ km }}</strong></td>
+                <td>{{ "%.1f" | format(data.voorraad_jan_1) }}</td>
+                <td>{{ "%.1f" | format(data.inkoop) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_terugwinnen) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_bijvullen) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_afgevoerd_vernietiging) }}</td> 
+                <td><strong>{{ "%.1f" | format(data.berekende_voorraad) }}</strong></td>
+                
+                <td>
+                    {{ "%.2f" | format(data.gewogen_dec_31) }}
+                </td>
+                
+                <td class="{% if data.verschil != 0 %}diff-warning{% else %}diff-ok{% endif %}">
+                    {{ "%.1f" | format(data.verschil) }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+    
+    <h2>Aanleveren aan keuring instanties</h2>
+    <p>Details van de stromen, gespecificeerd naar reden (bijvullen).</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Koudemiddel</th>
+                <th>Teruggewonnen (Totaal)</th>
+                <th>Bijgevuld (Totaal)</th>
+                <th>Bijvullen: Nieuwbouw</th>
+                <th>Bijvullen: Lekkage</th>
+                <th>Bijvullen: Retrofit</th>
+                <th>Bijvullen: Onderhoud</th>
+                <th>Totaal Afgevoerd Vern. (kg)</th>
+                <th>Aangeboden ter vernietiging (kg)</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for km, data in balans_compleet.items() %}
+            <tr>
+                <td>{{ km }}</td>
+                <td>{{ "%.1f" | format(data.totaal_terugwinnen) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_bijvullen) }}</td>
+                <td>{{ "%.1f" | format(data.bijvullen_nieuwbouw) }}</td>
+                <td>{{ "%.1f" | format(data.bijvullen_lekkage) }}</td>
+                <td>{{ "%.1f" | format(data.bijvullen_retrofit) }}</td>
+                <td>{{ "%.1f" | format(data.bijvullen_onderhoud) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_afgevoerd_vernietiging) }}</td>
+                <td>{{ "%.1f" | format(data.totaal_afgevoerd_vernietiging) }}</td> 
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <hr>
+
+    <h2>Koudemiddelenregistratie op installatieniveau</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Datum</th>
+                <th>Installatie</th>
+                <th>Nominale Vulling (kg)</th> 
+                <th>Type Installatie</th> 
+                <th>Koudemiddel</th>
+                <th>Hoeveelheid (kg)</th>
+                <th>Reden</th>
+                <th>Actie</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in handelingen %}
+            <tr>
+                <td>{{ h.id }}</td>
+                <td>{{ h.handling_date | date_format }}</td>
+                <td>{{ h.installation_id }}</td>
+                <td>{{ "%.1f" | format(h.nominal_charge_kg) }}</td> 
+                <td>{{ h.installation_type }}</td>
+                <td>{{ h.refrigerant_type }}</td>
+                <td class="{% if h.quantity_kg > 0 %}positive-value{% else %}negative-value{% endif %}">
+                    {{ "%.1f" | format(h.quantity_kg) }}
+                </td>
+                <td>{{ h.reason }}</td>
+                <td>
+                    -
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}

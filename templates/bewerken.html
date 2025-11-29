@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Handeling ID: {{ handeling.id }} Bewerken</h1>
+
+    <form method="POST">
+        
+        <label for="installation_id">Installatie ID / Locatie:</label>
+        <input type="text" id="installation_id" name="installation_id" value="{{ handeling.installation_id }}" required>
+
+        <label for="install_type">Type Installatie (voor registratie):</label>
+        <select id="install_type" name="install_type" required>
+            {% for type in install_types %}
+                <option value="{{ type }}" {% if handeling.installation_type == type %}selected{% endif %}>{{ type }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="refrigerant_type">Koudemiddel:</label>
+        <select id="refrigerant_type" name="refrigerant_type" required>
+            {% for r in refrigerants %}
+                <option value="{{ r }}" {% if handeling.refrigerant_type == r %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="transaction_type">Type Transactie:</label>
+        <select id="transaction_type" name="transaction_type" required>
+            <option value="Bijvullen" {% if initial_transaction_type == 'Bijvullen' %}selected{% endif %}>Bijvullen (Positieve mutatie)</option>
+            <option value="Terugwinnen" {% if initial_transaction_type == 'Terugwinnen' %}selected{% endif %}>Terugwinnen (Negatieve mutatie)</option>
+        </select>
+        
+        <label for="quantity_kg_abs">Hoeveelheid (kg):</label>
+        <input type="number" id="quantity_kg_abs" name="quantity_kg_abs" step="0.01" min="0.01" value="{{ '%.2f' | format(initial_quantity) }}" required>
+
+        <label for="reason">Reden van Mutatie:</label>
+        <select id="reason" name="reason" required>
+            {% for r in redenen %}
+                <option value="{{ r }}" {% if handeling.reason == r %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="handling_date">Datum van Handeling:</label>
+        <input type="date" id="handling_date" name="handling_date" value="{{ handeling.handling_date | date_format }}" required>
+
+        <button type="submit">Handeling Bijwerken</button>
+        <a href="{{ url_for('overzicht_handelingen') }}" class="edit-btn" style="background-color: gray;">Annuleren</a>
+    </form>
+{% endblock content %}

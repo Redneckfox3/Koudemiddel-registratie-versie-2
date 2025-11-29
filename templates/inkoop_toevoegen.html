@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Nieuwe Voorraad Mutatie (Inkoop / Weging)</h1>
+    <p>Voer hier mutaties in die van invloed zijn op de totale koudemiddelvoorraad, zoals inkoop of de jaarlijkse weging.</p>
+
+    <form method="POST" action="{{ url_for('voorraad_toevoegen') }}">
+        
+        <label for="refrigerant_type">Koudemiddel Type (Rxxx):</label>
+        <input type="text" id="refrigerant_type" name="refrigerant_type" required>
+
+        <label for="action_type">Type Mutatie:</label>
+        <select id="action_type" name="action_type" required>
+            {% for type in action_types %}
+                <option value="{{ type }}">{{ type }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="quantity_kg">Hoeveelheid (kg):</label>
+        <input type="number" id="quantity_kg" name="quantity_kg" step="0.01" required>
+        
+        <label for="year">Jaar voor Balans:</label>
+        <input type="number" id="year" name="year" value="{{ current_year }}" required>
+        
+        <label for="date">Datum van Inkoop/Weging:</label>
+        <input type="date" id="date" name="date" value="{{ today }}" required>
+
+        <button type="submit">Mutatie Opslaan</button>
+    </form>
+{% endblock content %}

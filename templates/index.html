@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+    <h1>Koudemiddel Registratie Systeem</h1>
+    <p>Welkom bij het BRL100-2.0 registratiesysteem. Gebruik de navigatiebalk hierboven om gegevens in te voeren en rapporten te bekijken.</p>
+
+    <h2>Recente Handelingen (Monteur)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Installatie</th>
+                <th>Koudemiddel</th>
+                <th>Hoeveelheid (kg)</th>
+                <th>Reden</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in handelingen %}
+            <tr>
+                <td>{{ h.handling_date | date_format }}</td>
+                <td>{{ h.installation_id }}</td>
+                <td>{{ h.refrigerant_type }}</td>
+                <td class="{% if h.quantity_kg > 0 %}positive-value{% else %}negative-value{% endif %}">
+                    {{ "%.1f" | format(h.quantity_kg) }}
+                </td>
+                <td>{{ h.reason }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">Nog geen koudemiddelhandelingen geregistreerd.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}
